@@ -32,6 +32,32 @@ const projects = [
   { name: "Xombie-Rush", label: "Xombie Rush", category: "games", language: "Assembly", year: "2022", description: "A DOSBox evasion game written in x86 assembly language." }
 ];
 
+const root = document.documentElement;
+const themeToggle = document.querySelector("#theme-toggle");
+const themeColor = document.querySelector("#theme-color");
+
+function applyTheme(theme, persist = false) {
+  root.dataset.theme = theme;
+  const nextTheme = theme === "dark" ? "light" : "dark";
+  const label = `Switch to ${nextTheme} mode`;
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
+  themeColor.setAttribute("content", theme === "dark" ? "#070b14" : "#f5f7fb");
+
+  if (persist) {
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch (error) {
+      // The selected theme still applies when storage is unavailable.
+    }
+  }
+}
+
+applyTheme(root.dataset.theme || "dark");
+themeToggle.addEventListener("click", () => {
+  applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+});
+
 const grid = document.querySelector("#project-grid");
 const count = document.querySelector("#project-count");
 const categoryLabels = { audio: "Audio", web: "Web & APIs", ai: "AI & Data", games: "Games & CS" };
@@ -95,3 +121,18 @@ const observer = new IntersectionObserver(entries => {
 
 document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+const backToTop = document.querySelector("#back-to-top");
+backToTop.addEventListener("click", () => {
+  const previousBehavior = root.style.scrollBehavior;
+  const previousBodyBehavior = document.body.style.scrollBehavior;
+  root.style.setProperty("scroll-behavior", "auto", "important");
+  document.body.style.setProperty("scroll-behavior", "auto", "important");
+  root.scrollTop = 0;
+  document.body.scrollTop = 0;
+  window.scrollTo(0, 0);
+  window.setTimeout(() => {
+    root.style.scrollBehavior = previousBehavior;
+    document.body.style.scrollBehavior = previousBodyBehavior;
+  }, 120);
+});

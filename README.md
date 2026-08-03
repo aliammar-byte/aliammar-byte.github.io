@@ -17,3 +17,8 @@ Then open `http://localhost:8080`.
 
 The public site includes the owner-approved contact email and phone number. The detailed street
 address and source resume remain excluded.
+
+## External project references
+
+The Data Pulse Technologies experience cards summarize public company case studies and link to the
+official company website. The portfolio does not copy, package, or modify organization repositories.

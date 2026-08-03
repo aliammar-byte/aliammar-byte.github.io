@@ -3,7 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#070b14" />
+    <meta name="theme-color" content="#070b14" id="theme-color" />
+    <script>
+      (() => {
+        let theme = "dark";
+        try {
+          const savedTheme = localStorage.getItem("portfolio-theme");
+          theme = savedTheme === "light" || savedTheme === "dark"
+            ? savedTheme
+            : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        } catch (error) {
+          theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta
       name="description"
       content="Ali Ammar is a senior full-stack developer building production web platforms, payment systems, AI workflows, and real-time audio software."
@@ -64,6 +78,10 @@
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
         <a class="button button-small button-ghost nav-contact" href="mailto:pheonix666999@gmail.com">
           Let's talk
         </a>
@@ -263,6 +281,40 @@
               <article class="achievement reveal"><span>02</span><div><h3>Production payment workflows</h3><p>Integrated Apple Pay, Google Pay, and card payments across secure checkout, backend processing, webhooks, and transaction validation.</p></div></article>
               <article class="achievement reveal"><span>03</span><div><h3>Reliable product delivery</h3><p>Designed high-traffic REST APIs and translated product, design, and data requirements into pragmatic engineering plans.</p></div></article>
               <article class="achievement reveal"><span>04</span><div><h3>Infrastructure ownership</h3><p>Deployed and maintained Linux VPS applications, including Nginx, SSL, domain mapping, CI/CD, and release workflows.</p></div></article>
+              <div class="organization-work reveal">
+                <div class="organization-work-heading">
+                  <span>Selected organization work</span>
+                  <h3>Products delivered with the Data Pulse team.</h3>
+                  <p>Representative production platforms documented in Data Pulse Technologies' public case studies.</p>
+                </div>
+                <div class="organization-project-grid">
+                  <a class="organization-project" href="https://datapulsetechnologies.org/case-studies/pbt-payment-solutions" target="_blank" rel="noreferrer">
+                    <div class="organization-project-top"><span>Fintech</span><strong>01</strong></div>
+                    <h4>PBT Payment Solutions</h4>
+                    <p>Multi-region payment infrastructure with automated merchant onboarding, intelligent routing, real-time transaction monitoring, granular access control, and scalable services.</p>
+                    <ul class="organization-project-tags" aria-label="PBT technology stack"><li>React</li><li>Java</li><li>YugabyteDB</li><li>Payments</li></ul>
+                    <span class="organization-project-link">Read case study ↗</span>
+                  </a>
+                  <a class="organization-project" href="https://datapulsetechnologies.org/case-studies/locum-smart" target="_blank" rel="noreferrer">
+                    <div class="organization-project-top"><span>HealthTech</span><strong>02</strong></div>
+                    <h4>Locum Smart</h4>
+                    <p>Healthcare staffing workflows spanning real-time job matching, scheduling, secure document verification, negotiation, invoicing, and integrated payments.</p>
+                    <ul class="organization-project-tags" aria-label="Locum Smart technology stack"><li>Django</li><li>PostgreSQL</li><li>Scheduling</li><li>RBAC</li></ul>
+                    <span class="organization-project-link">Read case study ↗</span>
+                  </a>
+                  <a class="organization-project" href="https://datapulsetechnologies.org/case-studies/aristadou-property-manager" target="_blank" rel="noreferrer">
+                    <div class="organization-project-top"><span>Real estate</span><strong>03</strong></div>
+                    <h4>Aristidou Property Manager</h4>
+                    <p>A multi-tenant property platform for rent collection, maintenance workflows, real-time reporting, audit trails, notifications, and secure payment processing.</p>
+                    <ul class="organization-project-tags" aria-label="Property Manager technology stack"><li>Laravel</li><li>MySQL</li><li>Redis</li><li>DevOps</li></ul>
+                    <span class="organization-project-link">Read case study ↗</span>
+                  </a>
+                </div>
+                <div class="organization-work-links">
+                  <a class="text-link" href="https://github.com/DataPulseTechnologies" target="_blank" rel="noreferrer">Organization GitHub ↗</a>
+                  <a class="text-link" href="https://datapulsetechnologies.org/case-studies" target="_blank" rel="noreferrer">All case studies ↗</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -320,7 +372,7 @@
       <div class="shell">
         <p>Designed and built for Ali Ammar.</p>
         <p>© <span id="year"></span> · Lahore, Pakistan</p>
-        <a href="#top">Back to top ↑</a>
+        <button class="back-to-top" id="back-to-top" type="button">Back to top <span aria-hidden="true">↑</span></button>
       </div>
     </footer>
   </body>
