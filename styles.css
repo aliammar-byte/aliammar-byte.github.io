@@ -79,7 +79,8 @@ body::before {
 .site-header.scrolled { border-color: var(--line); background: rgba(7, 11, 20, 0.92); }
 .nav { height: 76px; display: flex; align-items: center; gap: 34px; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 760; letter-spacing: -.02em; }
-.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--cyan); background: linear-gradient(145deg, rgba(89,225,255,.12), rgba(97,132,255,.08)); font-size: 12px; letter-spacing: .08em; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; overflow:hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: linear-gradient(145deg, rgba(89,225,255,.12), rgba(97,132,255,.08)); }
+.brand-mark img { width:100%;height:100%;object-fit:cover;border-radius:11px; }
 .brand-name { white-space: nowrap; }
 .nav-links { display: flex; align-items: center; gap: 30px; margin-left: auto; color: var(--muted); font-size: 14px; }
 .nav-links a, .hero-links a, .contact-links a { transition: color .2s ease; }
