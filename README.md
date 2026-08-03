@@ -15,4 +15,5 @@ Then open `http://localhost:8080`.
 
 ## Privacy
 
-The public site intentionally excludes the phone number and detailed address from the source resume.
+The public site includes the owner-approved contact email and phone number. The detailed street
+address and source resume remain excluded.
