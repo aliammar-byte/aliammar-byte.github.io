@@ -1,4 +1,5 @@
 const projects = [
+  { name: "hbl-free-rag", label: "HBL Data Pulse", category: "ai", language: "Python", year: "2026", description: "Local-first RAG and operations dashboard with official-source ingestion, structured fund data, grounded retrieval, and safety-constrained answers." },
   { name: "Aurora", category: "audio", language: "C++", year: "2026", description: "Broadcast processing chain with AGC, multiband dynamics, stereo management, peak shaping, and limiting." },
   { name: "Resamplr", label: "PadFlow", category: "audio", language: "C++", year: "2026", description: "Desktop sampler with waveform editing, recording, chopping, deterministic playback, and project persistence." },
   { name: "DJM--900NXS2-EMULATOR-PLUGIN", label: "QuadBeat FX", category: "audio", language: "C++", year: "2026", description: "Original four-channel mixer and Beat FX application with tempo analysis, routing, MIDI, and fifteen effects." },

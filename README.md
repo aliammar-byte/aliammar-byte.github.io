@@ -22,3 +22,6 @@ address and source resume remain excluded.
 
 The Data Pulse Technologies experience cards summarize public company case studies and link to the
 official company website. The portfolio does not copy, package, or modify organization repositories.
+
+HBL Data Pulse is highlighted from the owner's public `hbl-free-rag` repository. Its portfolio summary
+describes the published architecture; the project repository itself is not copied or modified here.
