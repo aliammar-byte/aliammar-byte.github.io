@@ -1,5 +1,5 @@
 const projects = [
-  { name: "Truck-Routing-Based-On-Weather", label: "WeatherRoute", category: "web", language: "React + Django", year: "2026", description: "Weather-aware truck routing that compares alternatives using checkpoint forecasts, arrival times, and load-specific risk.", demo: "https://truck-routing-based-on-weather.pages.dev", source: true },
+  { name: "Truck-Routing-Based-On-Weather", label: "WeatherRoute", category: "web", language: "React + Django", year: "2026", description: "Weather-aware truck routing that compares alternatives using checkpoint forecasts, arrival times, and load-specific risk.", demo: "https://truck-routing-based-on-weather.pages.dev/", video: "https://www.loom.com/share/e4e6a73653ae498cadd6d937e7eee877", source: true },
   { name: "hbl-free-rag", label: "HBL Data Pulse", category: "ai", language: "Python", year: "2026", description: "Local-first RAG and operations dashboard with official-source ingestion, structured fund data, grounded retrieval, and safety-constrained answers." },
   { name: "Aurora", category: "audio", language: "C++", year: "2026", description: "Broadcast processing chain with AGC, multiband dynamics, stereo management, peak shaping, and limiting." },
   { name: "Resamplr", label: "PadFlow", category: "audio", language: "C++", year: "2026", description: "Desktop sampler with waveform editing, recording, chopping, deterministic playback, and project persistence." },
@@ -86,7 +86,7 @@ function renderProjects(filter = "all") {
         <strong>${project.language}</strong>
         <span>${hasDemoAndSource ? project.year : `${project.demo ? "Live demo ↗" : "Repository ↗"} · ${project.year}`}</span>
       </div>
-      ${hasDemoAndSource ? `<div class="project-card-links"><a href="${project.demo}" target="_blank" rel="noreferrer">Live demo ↗</a><a href="${projectUrl(project)}" target="_blank" rel="noreferrer">Source code ↗</a></div>` : ""}
+      ${hasDemoAndSource ? `<div class="project-card-links"><a href="${project.demo}" target="_blank" rel="noreferrer">Live demo ↗</a>${project.video ? `<a href="${project.video}" target="_blank" rel="noreferrer">Video walkthrough ↗</a>` : ""}<a href="${projectUrl(project)}" target="_blank" rel="noreferrer">Source code ↗</a></div>` : ""}
     </${tag}>
   `;
   }).join("");
