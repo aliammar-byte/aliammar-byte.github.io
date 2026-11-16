@@ -1,4 +1,5 @@
 const projects = [
+  { name: "Truck-Routing-Based-On-Weather", label: "WeatherRoute", category: "web", language: "React + Django", year: "2026", description: "Weather-aware truck routing that compares alternatives using checkpoint forecasts, arrival times, and load-specific risk.", demo: "https://truck-routing-based-on-weather.pages.dev", source: true },
   { name: "hbl-free-rag", label: "HBL Data Pulse", category: "ai", language: "Python", year: "2026", description: "Local-first RAG and operations dashboard with official-source ingestion, structured fund data, grounded retrieval, and safety-constrained answers." },
   { name: "Aurora", category: "audio", language: "C++", year: "2026", description: "Broadcast processing chain with AGC, multiband dynamics, stereo management, peak shaping, and limiting." },
   { name: "Resamplr", label: "PadFlow", category: "audio", language: "C++", year: "2026", description: "Desktop sampler with waveform editing, recording, chopping, deterministic playback, and project persistence." },
@@ -69,8 +70,12 @@ function projectUrl(project) {
 
 function renderProjects(filter = "all") {
   const visible = filter === "all" ? projects : projects.filter(project => project.category === filter);
-  grid.innerHTML = visible.map(project => `
-    <a class="project-card" href="${project.demo || projectUrl(project)}" target="_blank" rel="noreferrer" aria-label="Open ${project.label || project.name}">
+  grid.innerHTML = visible.map(project => {
+    const hasDemoAndSource = project.demo && project.source;
+    const tag = hasDemoAndSource ? "article" : "a";
+    const link = hasDemoAndSource ? "" : ` href="${project.demo || projectUrl(project)}" target="_blank" rel="noreferrer" aria-label="Open ${project.label || project.name}"`;
+    return `
+    <${tag} class="project-card"${link}>
       <div class="project-card-top">
         <span class="project-icon">${(project.label || project.name).slice(0, 2).toUpperCase()}</span>
         <span>${categoryLabels[project.category]}</span>
@@ -79,10 +84,12 @@ function renderProjects(filter = "all") {
       <p>${project.description}</p>
       <div class="project-card-bottom">
         <strong>${project.language}</strong>
-        <span>${project.demo ? "Live demo ↗" : "Repository ↗"} · ${project.year}</span>
+        <span>${hasDemoAndSource ? project.year : `${project.demo ? "Live demo ↗" : "Repository ↗"} · ${project.year}`}</span>
       </div>
-    </a>
-  `).join("");
+      ${hasDemoAndSource ? `<div class="project-card-links"><a href="${project.demo}" target="_blank" rel="noreferrer">Live demo ↗</a><a href="${projectUrl(project)}" target="_blank" rel="noreferrer">Source code ↗</a></div>` : ""}
+    </${tag}>
+  `;
+  }).join("");
   count.textContent = `Showing ${visible.length} ${filter === "all" ? "public repositories" : categoryLabels[filter].toLowerCase() + " projects"}`;
 }
 
