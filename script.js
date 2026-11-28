@@ -34,63 +34,39 @@ const projects = [
   { name: "Xombie-Rush", label: "Xombie Rush", category: "games", language: "Assembly", year: "2022", description: "A DOSBox evasion game written in x86 assembly language." }
 ];
 
-const root = document.documentElement;
-const themeToggle = document.querySelector("#theme-toggle");
-const themeColor = document.querySelector("#theme-color");
-
-function applyTheme(theme, persist = false) {
-  root.dataset.theme = theme;
-  const nextTheme = theme === "dark" ? "light" : "dark";
-  const label = `Switch to ${nextTheme} mode`;
-  themeToggle.setAttribute("aria-label", label);
-  themeToggle.setAttribute("title", label);
-  themeColor.setAttribute("content", theme === "dark" ? "#070b14" : "#f5f7fb");
-
-  if (persist) {
-    try {
-      localStorage.setItem("portfolio-theme", theme);
-    } catch (error) {
-      // The selected theme still applies when storage is unavailable.
-    }
-  }
-}
-
-applyTheme(root.dataset.theme || "dark");
-themeToggle.addEventListener("click", () => {
-  applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
-});
-
+const categoryLabels = { audio: "Audio", web: "Web & APIs", ai: "AI & Data", games: "Games & CS" };
 const grid = document.querySelector("#project-grid");
 const count = document.querySelector("#project-count");
-const categoryLabels = { audio: "Audio", web: "Web & APIs", ai: "AI & Data", games: "Games & CS" };
 
 function projectUrl(project) {
   return `https://github.com/aliammar-byte/${project.name}`;
 }
 
+function escapeHtml(value) {
+  return value.replace(/[&<>"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]);
+}
+
 function renderProjects(filter = "all") {
   const visible = filter === "all" ? projects : projects.filter(project => project.category === filter);
   grid.innerHTML = visible.map(project => {
-    const hasDemoAndSource = project.demo && project.source;
-    const tag = hasDemoAndSource ? "article" : "a";
-    const link = hasDemoAndSource ? "" : ` href="${project.demo || projectUrl(project)}" target="_blank" rel="noreferrer" aria-label="Open ${project.label || project.name}"`;
+    const label = project.label || project.name.replaceAll("_", " ");
+    const primaryUrl = project.demo || projectUrl(project);
+    const extraLinks = project.demo && project.source
+      ? `<div class="project-card-links"><a href="${project.demo}" target="_blank" rel="noreferrer">Live demo</a>${project.video ? `<a href="${project.video}" target="_blank" rel="noreferrer">Video</a>` : ""}<a href="${projectUrl(project)}" target="_blank" rel="noreferrer">Source</a></div>`
+      : "";
+
     return `
-    <${tag} class="project-card"${link}>
-      <div class="project-card-top">
-        <span class="project-icon">${(project.label || project.name).slice(0, 2).toUpperCase()}</span>
-        <span>${categoryLabels[project.category]}</span>
-      </div>
-      <h3>${project.label || project.name.replaceAll("_", " ")}</h3>
-      <p>${project.description}</p>
-      <div class="project-card-bottom">
-        <strong>${project.language}</strong>
-        <span>${hasDemoAndSource ? project.year : `${project.demo ? "Live demo ↗" : "Repository ↗"} · ${project.year}`}</span>
-      </div>
-      ${hasDemoAndSource ? `<div class="project-card-links"><a href="${project.demo}" target="_blank" rel="noreferrer">Live demo ↗</a>${project.video ? `<a href="${project.video}" target="_blank" rel="noreferrer">Video walkthrough ↗</a>` : ""}<a href="${projectUrl(project)}" target="_blank" rel="noreferrer">Source code ↗</a></div>` : ""}
-    </${tag}>
-  `;
+      <article class="project-card">
+        <div class="project-card-top"><span class="project-icon">${escapeHtml(label.slice(0, 2).toUpperCase())}</span><span>${categoryLabels[project.category]}</span></div>
+        <h3><a href="${primaryUrl}" target="_blank" rel="noreferrer">${escapeHtml(label)}</a></h3>
+        <p>${escapeHtml(project.description)}</p>
+        <div class="project-card-bottom"><strong>${escapeHtml(project.language)}</strong><span>${escapeHtml(project.year)}</span></div>
+        ${extraLinks}
+      </article>`;
   }).join("");
-  count.textContent = `Showing ${visible.length} ${filter === "all" ? "public repositories" : categoryLabels[filter].toLowerCase() + " projects"}`;
+
+  const label = filter === "all" ? "public repositories" : `${categoryLabels[filter].toLowerCase()} projects`;
+  count.textContent = `Showing ${visible.length} ${label}`;
 }
 
 renderProjects();
@@ -103,8 +79,36 @@ document.querySelectorAll(".filter").forEach(button => {
   });
 });
 
-const header = document.querySelector(".site-header");
-window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 18), { passive: true });
+document.querySelectorAll("[data-accordion] .accordion-item button").forEach(button => {
+  button.addEventListener("click", () => {
+    const accordion = button.closest("[data-accordion]");
+    accordion.querySelectorAll(".accordion-item").forEach(item => {
+      const itemButton = item.querySelector("button");
+      const panel = item.querySelector(".accordion-panel");
+      const active = itemButton === button;
+      item.classList.toggle("active", active);
+      itemButton.setAttribute("aria-expanded", String(active));
+      panel.hidden = !active;
+    });
+  });
+});
+
+const experienceToggle = document.querySelector('[aria-controls="experience-details"]');
+experienceToggle?.addEventListener("click", () => {
+  const details = document.querySelector("#experience-details");
+  const expanded = experienceToggle.getAttribute("aria-expanded") === "true";
+  experienceToggle.setAttribute("aria-expanded", String(!expanded));
+  experienceToggle.textContent = expanded ? "⌄" : "⌃";
+  details.hidden = expanded;
+});
+
+document.querySelectorAll("[data-scroll]").forEach(button => {
+  button.addEventListener("click", () => {
+    const rail = button.closest(".shell").querySelector("[data-rail]");
+    const amount = Math.min(540, rail.clientWidth * 0.88);
+    rail.scrollBy({ left: button.dataset.scroll === "left" ? -amount : amount, behavior: "smooth" });
+  });
+});
 
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -118,29 +122,19 @@ navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", ()
   navToggle.setAttribute("aria-expanded", "false");
 }));
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08, rootMargin: "0px 0px -40px" });
+const observer = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: 0.08, rootMargin: "0px 0px -35px" })
+  : null;
 
-document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
-document.querySelector("#year").textContent = new Date().getFullYear();
-
-const backToTop = document.querySelector("#back-to-top");
-backToTop.addEventListener("click", () => {
-  const previousBehavior = root.style.scrollBehavior;
-  const previousBodyBehavior = document.body.style.scrollBehavior;
-  root.style.setProperty("scroll-behavior", "auto", "important");
-  document.body.style.setProperty("scroll-behavior", "auto", "important");
-  root.scrollTop = 0;
-  document.body.scrollTop = 0;
-  window.scrollTo(0, 0);
-  window.setTimeout(() => {
-    root.style.scrollBehavior = previousBehavior;
-    document.body.style.scrollBehavior = previousBodyBehavior;
-  }, 120);
+document.querySelectorAll(".reveal").forEach(element => {
+  if (observer) observer.observe(element);
+  else element.classList.add("visible");
 });
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+document.querySelector("#back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
