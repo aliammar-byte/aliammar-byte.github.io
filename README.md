@@ -1,6 +1,6 @@
 # Ali Ammar — Portfolio
 
-The source for [pheonix666999.github.io](https://pheonix666999.github.io), a responsive portfolio
+The source for [aliammar-byte.github.io](https://aliammar-byte.github.io), a responsive portfolio
 covering full-stack product engineering, payment systems, AI work, and native audio software.
 
 ## Local preview

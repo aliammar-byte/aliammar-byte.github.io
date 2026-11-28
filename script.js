@@ -65,7 +65,7 @@ const count = document.querySelector("#project-count");
 const categoryLabels = { audio: "Audio", web: "Web & APIs", ai: "AI & Data", games: "Games & CS" };
 
 function projectUrl(project) {
-  return `https://github.com/pheonix666999/${project.name}`;
+  return `https://github.com/aliammar-byte/${project.name}`;
 }
 
 function renderProjects(filter = "all") {
