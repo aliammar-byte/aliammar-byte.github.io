@@ -24,5 +24,12 @@ test("public project data remains complete", () => {
 
 test("legacy Pages links are removed", () => {
   assert.doesNotMatch(html, /https:\/\/pheonix666999\.github\.io/);
+  assert.doesNotMatch(html, /pheonix666999@gmail\.com/);
   assert.doesNotMatch(script, /github\.com\/pheonix666999/);
+});
+
+test("verified proof metrics and current contact details are present", () => {
+  for (const metric of ["2.5+", "6+", "340+"]) assert.match(html, new RegExp(metric.replace("+", "\\+")));
+  assert.match(html, /3<\/strong><span>Client platforms delivered/);
+  assert.match(html, /ali\.ammar\.dev\.tech@gmail\.com/);
 });

@@ -79,37 +79,6 @@ document.querySelectorAll(".filter").forEach(button => {
   });
 });
 
-document.querySelectorAll("[data-accordion] .accordion-item button").forEach(button => {
-  button.addEventListener("click", () => {
-    const accordion = button.closest("[data-accordion]");
-    accordion.querySelectorAll(".accordion-item").forEach(item => {
-      const itemButton = item.querySelector("button");
-      const panel = item.querySelector(".accordion-panel");
-      const active = itemButton === button;
-      item.classList.toggle("active", active);
-      itemButton.setAttribute("aria-expanded", String(active));
-      panel.hidden = !active;
-    });
-  });
-});
-
-const experienceToggle = document.querySelector('[aria-controls="experience-details"]');
-experienceToggle?.addEventListener("click", () => {
-  const details = document.querySelector("#experience-details");
-  const expanded = experienceToggle.getAttribute("aria-expanded") === "true";
-  experienceToggle.setAttribute("aria-expanded", String(!expanded));
-  experienceToggle.textContent = expanded ? "⌄" : "⌃";
-  details.hidden = expanded;
-});
-
-document.querySelectorAll("[data-scroll]").forEach(button => {
-  button.addEventListener("click", () => {
-    const rail = button.closest(".shell").querySelector("[data-rail]");
-    const amount = Math.min(540, rail.clientWidth * 0.88);
-    rail.scrollBy({ left: button.dataset.scroll === "left" ? -amount : amount, behavior: "smooth" });
-  });
-});
-
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 navToggle.addEventListener("click", () => {
@@ -121,6 +90,24 @@ navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", ()
   navLinks.classList.remove("open");
   navToggle.setAttribute("aria-expanded", "false");
 }));
+
+const themeToggle = document.querySelector(".theme-toggle");
+const storedTheme = localStorage.getItem("portfolio-theme");
+const initialTheme = storedTheme === "light" ? "light" : "dark";
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.querySelector("span").textContent = theme === "dark" ? "☀" : "☾";
+  themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#080b14" : "#f8fafc");
+}
+
+setTheme(initialTheme);
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("portfolio-theme", nextTheme);
+  setTheme(nextTheme);
+});
 
 const observer = "IntersectionObserver" in window
   ? new IntersectionObserver(entries => entries.forEach(entry => {
@@ -137,4 +124,14 @@ document.querySelectorAll(".reveal").forEach(element => {
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
-document.querySelector("#back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+const header = document.querySelector(".site-header");
+const backToTop = document.querySelector("#back-to-top");
+
+function updateScrollState() {
+  header.classList.toggle("scrolled", window.scrollY > 18);
+  backToTop.classList.toggle("visible", window.scrollY > 640);
+}
+
+updateScrollState();
+window.addEventListener("scroll", updateScrollState, { passive: true });
+backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));

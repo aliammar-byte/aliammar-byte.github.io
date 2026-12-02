@@ -15,6 +15,10 @@ for (const asset of ["styles.css", "script.js"]) {
 }
 if (!html.includes("https://aliammar-byte.github.io/")) failures.push("Canonical portfolio URL is missing");
 if (html.includes("https://pheonix666999.github.io")) failures.push("Legacy Pages URL remains in index.html");
+if (html.includes("pheonix666999@gmail.com")) failures.push("Legacy contact email remains in index.html");
+for (const metric of ["2.5+", "6+", "340+"]) {
+  if (!html.includes(metric)) failures.push(`Missing verified proof metric: ${metric}`);
+}
 if (!css.includes("@media (max-width: 720px)")) failures.push("Mobile breakpoint is missing");
 if (!css.includes("prefers-reduced-motion")) failures.push("Reduced-motion support is missing");
 if (!script.includes("renderProjects")) failures.push("Project renderer is missing");
